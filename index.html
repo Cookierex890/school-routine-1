@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Routine Table</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  max-width: 900px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: auto;
+}
+
+th, td {
+  padding: 12px;
+  font-size: 16px;
+  text-align: left;
+  border: 1px solid #dcdcdc;
+}
+
+th.time, td.time {
+  width: 20%;
+  text-align: center;
+  background-color: #FAE9EF;
+  font-size: 12px; /* smaller, same as check column */
+}
+
+th.activity, th.check {
+  background-color: #FAE9EF;
+  text-align: center;
+}
+
+td.activity, td.check {
+  background-color: #fff;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #FAE9EF;
+  cursor: pointer;
+}
+
+.highlighted {
+  background-color: #FAE9EF;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.spiral {
+  display: inline-block;
+  animation: tinyMove 3s infinite alternate;
+}
+
+@keyframes tinyMove {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-1px);}
+  100% {transform: translateY(0);}
+}
+
+@media (max-width: 600px) {
+  table, th, td {
+    font-size: 14px;
+  }
+  td.time, th.time, td.check, th.check {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<table>
+  <thead>
+    <tr>
+      <th class="time">𐐪♡ɞ</th>
+      <th class="activity">Activity ⋆ 𐙚 ✩ ✧ ✦</th>
+      <th class="check">ʚ✩ɞ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="time">6:10 - 6:15</td>
+      <td class="activity"><span class="txt">⋆ wake up! <span class="spiral">𐙚 ⋆</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">6:15 - 6:30</td>
+      <td class="activity"><span class="txt">✦ drink water + stretch <span class="spiral">✩ ⋆</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">6:30 - 6:45</td>
+      <td class="activity"><span class="txt">♡ eat breakfast <span class="spiral">𐙚 🌸</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">6:45 - 7:05</td>
+      <td class="activity"><span class="txt">✧ brush + skincare <span class="spiral">✩ ⋆ ⸝⸝</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">7:05 - 7:15</td>
+      <td class="activity"><span class="txt">✩ get dressed <span class="spiral">⋆ ✧ 𓂃</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">7:15 - 7:30</td>
+      <td class="activity"><span class="txt">♡ review the lessons + quizzes <span class="spiral">⋆ ✩ 🌸</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">7:30 - 7:35</td>
+      <td class="activity"><span class="txt">✦ brush my hair! <span class="spiral">:3 𐙚 ⋆</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">7:35 - 7:40</td>
+      <td class="activity"><span class="txt">✩ clean up + makeup + get ready to leave <span class="spiral">⋆ ✧ ⊹</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+    <tr>
+      <td class="time">7:40 - 7:45</td>
+      <td class="activity"><span class="txt">♡ leave the house <span class="spiral">✧ 𐙚 🌸</span></span></td>
+      <td class="check"><input type="checkbox" class="cb"></td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+// 💖 Activities schedule
+const routine = [
+  { time: "06:10", end: "06:15", activity: "⋆ wake up!" },
+  { time: "06:15", end: "06:30", activity: "✦ drink water + stretch" },
+  { time: "06:30", end: "06:45", activity: "♡ eat breakfast" },
+  { time: "06:45", end: "07:05", activity: "✧ brush + skincare" },
+  { time: "07:05", end: "07:15", activity: "✩ get dressed" },
+  { time: "07:15", end: "07:30", activity: "♡ review the lessons + quizzes" },
+  { time: "07:30", end: "07:35", activity: "✦ brush my hair!" },
+  { time: "07:35", end: "07:40", activity: "✩ clean up + makeup + get ready to leave" },
+  { time: "07:40", end: "07:45", activity: "♡ leave the house" }
+];
+
+// 💖 Kawaii messages
+const notificationsText = [
+  ["⋆౨ৎ˚⟡.•⊹ 🌸 wake up! — It's time to wake up, princess~ ☀️✨","⋆౨ৎ˚⟡.•⊹ 🌸 Rise and shine, sweetie~ 🌸💖"],
+  ["⋆⋆⋆✧ Hydrate yourself, honey~ 💧✨ Stretch it out! 🧘‍♀️","⋆⋆⋆✧ Time to drink and move, doll~ 🌼💦"],
+  ["⸝⸝ ʚ💮ɞ eat breakfast 🍥 — Breakfast time, sweetheart~ 🥣🍓 Eat well!","⸝⸝ ʚ💮ɞ Yum yum, darling~ 🍳🥰 Enjoy your meal!"],
+  ["⊹⠀ ๋⠀𝅄 𓂃 Glow time, princess~ ✨🪞 Brush and pamper yourself!","⊹⠀ ๋⠀𝅄 𓂃 Self-care moment, sweetie~ 💖🧴"],
+  ["๑ ࣪ ✧ Time to get ready, doll~ 👗✨ Slay the day!","๑ ࣪ ✧ Choose your outfit, honey~ 💃🌸"],
+  ["𓂃 Brain time, darling~ 🧠✏️ Focus and shine!","𓂃 Study session, sweetie~ 📚💖 You got this!"],
+  ["⊹ Hair time, princess~ 💇‍♀️✨ Look fabulous!","⊹ Tidy your locks, doll~ 🌸💖"],
+  ["⋆ Final touch, sweetie~ 💄✨ Ready to shine!","⋆ Get gorgeous, honey~ 🪞💖 Almost done!"],
+  ["🌸 Time to go, darling~ 🚪 Have a wonderful day!","🌸 Step outside, princess~ ☀️✨ Adventure awaits!"]
+];
+
+const checkboxes = document.querySelectorAll(".cb");
+const texts = document.querySelectorAll(".txt");
+
+// Load saved states
+checkboxes.forEach((cb,i) => {
+  cb.checked = localStorage.getItem("cb"+i) === "true";
+  texts[i].classList.toggle("highlighted", cb.checked);
+
+  cb.addEventListener("change", () => {
+    localStorage.setItem("cb"+i, cb.checked);
+    texts[i].classList.toggle("highlighted", cb.checked);
+  });
+});
+
+// Convert HH:MM → minutes
+function timeToMinutes(timeStr){
+  const [h,m] = timeStr.split(":").map(Number);
+  return h*60 + m;
+}
+
+// Main routine updater
+function updateRoutine(){
+  const now = new Date();
+  const day = now.getDay();
+  if(day === 0 || day === 6) return; // skip weekends
+
+  const nowMinutes = now.getHours()*60 + now.getMinutes();
+
+  // Reset at 23:59
+  if(now.getHours() === 23 && now.getMinutes() === 59){
+    checkboxes.forEach((cb,i)=>{
+      cb.checked=false;
+      texts[i].classList.remove("highlighted");
+      localStorage.setItem("cb"+i,"false");
+      localStorage.removeItem("notified"+i);
+    });
+    return;
+  }
+
+  // Trigger notifications
+  routine.forEach((item,i)=>{
+    const itemMinutes = timeToMinutes(item.time);
+
+    if(nowMinutes >= itemMinutes && !localStorage.getItem("notified"+i)){
+      if(Notification.permission==="granted"){
+        const kawaiiText = notificationsText[i][Math.floor(Math.random()*notificationsText[i].length)];
+        const nextItem = routine[i+1]?`Next Activity: ${routine[i+1].activity} at ${routine[i+1].time} !! ♡`:"";
+        new Notification(`Morning Routine School: ${item.time} - ${item.end}`,{
+          body:`${item.activity}\n"${kawaiiText}"\n${nextItem}`
+        });
+      }
+      localStorage.setItem("notified"+i,"true");
+    }
+  });
+}
+
+// Request notification permission
+if("Notification" in window && Notification.permission!=="granted"){
+  Notification.requestPermission();
+}
+
+// Run every 30 sec + immediately
+setInterval(updateRoutine,30000);
+updateRoutine();
+</script>
+
+</body>
+</html>
